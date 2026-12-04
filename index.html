@@ -80,7 +80,6 @@
       width: 0%;
       transition: width 0.3s ease;
     }
-    /* Question Display */
     .q-box {
       background: #f0f9ff;
       border-left: 5px solid var(--primary);
@@ -99,7 +98,6 @@
       font-size: 1.05rem;
       color: var(--muted);
     }
-    /* Mic & Status */
     .status-box {
       text-align: center;
       padding: 16px;
@@ -130,11 +128,11 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       font-family: 'Sarabun', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       text-align: center;
       background: #fff;
       color: var(--primary-dark);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 8px;
     }
     .trans-preview {
@@ -165,7 +163,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    /* Quick Reply Buttons */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -184,7 +181,6 @@
       color: var(--text);
     }
     .btn-quick:hover { background: #e2e8f0; }
-    /* Controls */
     .btn-row {
       display: flex;
       gap: 10px;
@@ -210,7 +206,6 @@
     .btn-secondary { background: #e2e8f0; color: #1e293b; }
     .btn-print { background: #0284c7; color: #fff; font-size: 1.05rem; }
 
-    /* Input setup */
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.95rem; }
     .form-group input, .form-group select {
@@ -222,7 +217,6 @@
       font-size: 1rem;
     }
 
-    /* Summary Table */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -241,7 +235,6 @@
     }
     .hidden { display: none !important; }
 
-    /* Print Styles */
     @media print {
       body { background: #fff; padding: 0; }
       .header, .no-print { display: none !important; }
@@ -259,7 +252,7 @@
     <h1>ระบบซักประวัติฉุกเฉินสำหรับนักท่องเที่ยวชาวมาเลเซีย</h1>
   </div>
 
-  <!-- หน้าจอที่ 1: ข้อมูลเบื้องต้นก่อนเริ่มซักประวัติ -->
+  <!-- หน้าจอที่ 1 -->
   <div class="card" id="startScreen">
     <h2 style="font-size: 1.18rem; margin-bottom: 12px; color: var(--primary-dark);">ลงทะเบียนจุดคัดกรอง (Triage Registration)</h2>
     <div class="form-group">
@@ -277,15 +270,12 @@
         <option value="en-US">ภาษาอังกฤษ (English - กรณีผู้ป่วยพูดอังกฤษปน)</option>
       </select>
     </div>
-    <div style="background: #e0f2fe; padding: 12px; border-radius: 12px; font-size: 0.88rem; color: #075985; margin-bottom: 16px;">
-      💡 <strong>การทำงานของระบบ:</strong> ระบบจะอ่านคำถามเป็นภาษามลายูมาตรฐานทีละข้อ เปิดไมโครโฟนฟังคำตอบของนักท่องเที่ยว แปลเป็นภาษาไทยเบื้องต้นให้แพทย์อ่าน และเลื่อนข้อถัดไปอัตโนมัติจนครบ 13 ข้อ
-    </div>
     <button class="btn btn-primary" style="width: 100%; font-size: 1.08rem;" onclick="startTriage()">
       🎙️ เริ่มซักประวัติ 13 คำถามอัตโนมัติ
     </button>
   </div>
 
-  <!-- หน้าจอที่ 2: ดำเนินการถาม-ตอบอัตโนมัติ -->
+  <!-- หน้าจอที่ 2 -->
   <div class="card hidden" id="triageScreen">
     <div class="progress-wrap">
       <div class="progress-info">
@@ -304,9 +294,9 @@
 
     <div class="status-box" id="statusBox">
       <div class="status-text" id="statusText">กำลังเตรียมระบบเสียง...</div>
-      <input type="text" class="transcript-box" id="answerInput" placeholder="คำตอบภาษามลายูจากเสียงพูดคนไข้...">
+      <input type="text" class="transcript-box" id="answerInput" placeholder="คำตอบภาษามลายูจากเสียงพูดจะขึ้นที่นี่...">
       <div class="trans-preview">
-        <input type="text" class="trans-input" id="thaiTransInput" placeholder="คำแปลภาษาไทยสำหรับแพทย์ (แปลอัตโนมัติ / พิมพ์เพิ่มได้)">
+        <input type="text" class="trans-input" id="thaiTransInput" placeholder="คำแปลภาษาไทยสำหรับแพทย์">
         <button class="btn-trans" onclick="translateCurrentAnswer()">🔄 แปลเป็นไทย</button>
       </div>
     </div>
@@ -328,7 +318,7 @@
     </div>
   </div>
 
-  <!-- หน้าจอที่ 3: ใบสรุปผลการซักประวัติพร้อมสั่งพิมพ์ -->
+  <!-- หน้าจอที่ 3 -->
   <div class="card hidden" id="summaryScreen">
     <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 14px;">
       <h2 style="font-size: 1.25rem;">ใบสรุปผลการซักประวัติผู้ป่วยชาวต่างชาติ (Malaysian Tourist Triage)</h2>
@@ -371,76 +361,22 @@
 </div>
 
 <script>
-// คลัง 13 คำถามซักประวัติมาตรฐานสำหรับนักท่องเที่ยวมาเลเซีย (Bahasa Melayu Standard + Thai)
 const triageQuestions = [
-  {
-    id: 1,
-    bm: "Siapa nama anda dan berapa umur anda?",
-    th: "คุณชื่อ-นามสกุลอะไร และอายุเท่าไหร่?"
-  },
-  {
-    id: 2,
-    bm: "Hari ini datang ke hospital sebab sakit apa?",
-    th: "วันนี้มาโรงพยาบาลด้วยอาการอะไร? (อาการสำคัญ)"
-  },
-  {
-    id: 3,
-    bm: "Sudah berapa hari anda mengalami sakit ini?",
-    th: "เริ่มมีอาการนี้มานานกี่วันแล้ว?"
-  },
-  {
-    id: 4,
-    bm: "Sakit di bahagian mana? Boleh tunjukkan tempat yang sakit?",
-    th: "ปวดหรือเจ็บตรงบริเวณไหน? (ช่วยชี้ตำแหน่ง)"
-  },
-  {
-    id: 5,
-    bm: "Tahap kesakitan ini sedikit, sederhana, atau sangat kuat?",
-    th: "ระดับความปวดมากน้อยแค่ไหน? (เล็กน้อย ปานกลาง หรือปวดมาก)"
-  },
-  {
-    id: 6,
-    bm: "Adakah anda demam, menggigil, atau pening kepala?",
-    th: "มีไข้ หนาวสั่น หรือปวดเวียนศีรษะร่วมด้วยไหม?"
-  },
-  {
-    id: 7,
-    bm: "Adakah anda muntah atau cirit-birit?",
-    th: "มีอาการคลื่นไส้ อาเจียน หรือท้องเสียถ่ายเหลวไหม?"
-  },
-  {
-    id: 8,
-    bm: "Adakah anda sesak nafas, lelah, atau sakit dada?",
-    th: "มีอาการหายใจลำบาก เหนื่อยหอบ หรือแน่นหน้าอกไหม?"
-  },
-  {
-    id: 9,
-    bm: "Adakah anda mempunyai penyakit kronik seperti kencing manis atau darah tinggi?",
-    th: "มีโรคประจำตัวไหม? เช่น เบาหวาน ความดันโลหิตสูง โรคหัวใจ"
-  },
-  {
-    id: 10,
-    bm: "Adakah ubat yang anda perlu makan setiap hari?",
-    th: "มียาที่ต้องกินเป็นประจำทุกวันไหม?"
-  },
-  {
-    id: 11,
-    bm: "Adakah anda alah kepada sebarang ubat atau makanan?",
-    th: "เคยแพ้ยา หรือแพ้อาหารอะไรบ้างไหม?"
-  },
-  {
-    id: 12,
-    bm: "Bagi wanita, adakah anda sedang mengandung atau menyusukan anak?",
-    th: "(สำหรับผู้หญิง) ตอนนี้กำลังตั้งครรภ์ หรือให้นมบุตรอยู่ไหม?"
-  },
-  {
-    id: 13,
-    bm: "Sebelum datang ke hospital ini, sudah makan ubat apa-apa?",
-    th: "ก่อนมาโรงพยาบาลวันนี้ ได้กินยาอะไรมาแล้วบ้าง?"
-  }
+  { id: 1, bm: "Siapa nama anda dan berapa umur anda?", th: "คุณชื่อ-นามสกุลอะไร และอายุเท่าไหร่?" },
+  { id: 2, bm: "Hari ini datang ke hospital sebab sakit apa?", th: "วันนี้มาโรงพยาบาลด้วยอาการอะไร? (อาการสำคัญ)" },
+  { id: 3, bm: "Sudah berapa hari anda mengalami sakit ini?", th: "เริ่มมีอาการนี้มานานกี่วันแล้ว?" },
+  { id: 4, bm: "Sakit di bahagian mana? Boleh tunjukkan tempat yang sakit?", th: "ปวดหรือเจ็บตรงบริเวณไหน? (ช่วยชี้ตำแหน่ง)" },
+  { id: 5, bm: "Tahap kesakitan ini sedikit, sederhana, atau sangat kuat?", th: "ระดับความปวดมากน้อยแค่ไหน? (เล็กน้อย ปานกลาง หรือปวดมาก)" },
+  { id: 6, bm: "Adakah anda demam, menggigil, atau pening kepala?", th: "มีไข้ หนาวสั่น หรือปวดเวียนศีรษะร่วมด้วยไหม?" },
+  { id: 7, bm: "Adakah anda muntah atau cirit-birit?", th: "มีอาการคลื่นไส้ อาเจียน หรือท้องเสียถ่ายเหลวไหม?" },
+  { id: 8, bm: "Adakah anda sesak nafas, lelah, atau sakit dada?", th: "มีอาการหายใจลำบาก เหนื่อยหอบ หรือแน่นหน้าอกไหม?" },
+  { id: 9, bm: "Adakah anda mempunyai penyakit kronik seperti kencing manis atau darah tinggi?", th: "มีโรคประจำตัวไหม? เช่น เบาหวาน ความดันโลหิตสูง โรคหัวใจ" },
+  { id: 10, bm: "Adakah ubat yang anda perlu makan setiap hari?", th: "มียาที่ต้องกินเป็นประจำทุกวันไหม?" },
+  { id: 11, bm: "Adakah anda alah kepada sebarang ubat atau makanan?", th: "เคยแพ้ยา หรือแพ้อาหารอะไรบ้างไหม?" },
+  { id: 12, bm: "Bagi wanita, adakah anda sedang mengandung atau menyusukan anak?", th: "(สำหรับผู้หญิง) ตอนนี้กำลังตั้งครรภ์ หรือให้นมบุตรอยู่ไหม?" },
+  { id: 13, bm: "Sebelum datang ke hospital ini, sudah makan ubat apa-apa?", th: "ก่อนมาโรงพยาบาลวันนี้ ได้กินยาอะไรมาแล้วบ้าง?" }
 ];
 
-// พจนานุกรมคำศัพท์แพทย์เบื้องต้น (สำรองกรณีไม่มีอินเทอร์เน็ตหรือแปลคำเฉพาะทาง)
 const medDict = {
   "ya": "ใช่", "ada": "มี", "tidak": "ไม่ / ไม่ใช่", "tiada": "ไม่มี",
   "tidak pasti": "ไม่แน่ใจ", "tidak tahu": "ไม่ทราบ",
@@ -461,51 +397,54 @@ let timerInterval = null;
 let recognition = null;
 let isListening = false;
 let autoAdvanceTimeout = null;
+let micStartTimeout = null;
 
-// ฟังก์ชันแปลภาษามลายู -> ไทย (ใช้พจนานุกรมแพทย์ + Google Translate ฟรี)
-async function translateMalayToThai(text) {
+function translateMalayToThaiSync(text) {
   if (!text || text === "(ไม่ได้ระบุคำตอบ)") return "-";
   const lower = text.toLowerCase().trim();
-
-  // เช็กในคลังคำศัพท์แพทย์ก่อน
   for (const [bmKey, thVal] of Object.entries(medDict)) {
     if (lower === bmKey) return thVal;
   }
+  let fallback = lower;
+  for (const [bmKey, thVal] of Object.entries(medDict)) {
+    if (fallback.includes(bmKey)) {
+      fallback = fallback.replace(bmKey, `[${thVal}]`);
+    }
+  }
+  return fallback !== lower ? fallback : "";
+}
+
+async function translateMalayToThaiAsync(text) {
+  if (!text || text === "(ไม่ได้ระบุคำตอบ)") return "-";
+  const syncResult = translateMalayToThaiSync(text);
+  if (syncResult && !syncResult.includes("[")) return syncResult;
 
   try {
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ms&tl=th&dt=t&q=${encodeURIComponent(text)}`;
     const res = await fetch(url);
     const data = await res.json();
-    if (data && data[0] && data[0][0] && data[0][0][0]) {
+    if (data && data[0]) {
       return data[0].map(item => item[0]).join("");
     }
-  } catch (e) {
-    // กรณีออฟไลน์ ให้แทนที่คำศัพท์ที่รู้จักในประโยค
-    let fallback = lower;
-    for (const [bmKey, thVal] of Object.entries(medDict)) {
-      if (fallback.includes(bmKey)) {
-        fallback = fallback.replace(bmKey, `[${thVal}]`);
-      }
-    }
-    return fallback !== lower ? fallback : "(รอแพทย์แปลเพิ่มเติม)";
-  }
-  return "(รอแพทย์แปลเพิ่มเติม)";
+  } catch (e) {}
+  return syncResult || "(รอแพทย์แปลเพิ่มเติม)";
 }
 
 async function translateCurrentAnswer() {
   const bmText = document.getElementById('answerInput').value.trim();
   if (!bmText) return;
   document.getElementById('thaiTransInput').value = "กำลังแปลภาษา...";
-  const thText = await translateMalayToThai(bmText);
+  const thText = await translateMalayToThaiAsync(bmText);
   document.getElementById('thaiTransInput').value = thText;
 }
 
-// ตั้งค่า Web Speech API
+// ตั้งค่า SpeechRecognition แบบแยกจากการแปลภาษาเพื่อความเสถียรสูงสุด
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
   recognition.continuous = false;
   recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
 
   recognition.onstart = () => {
     isListening = true;
@@ -514,7 +453,7 @@ if (SpeechRecognition) {
     document.getElementById('micBtn').innerText = "⏹️ หยุดฟัง";
   };
 
-  recognition.onresult = async (event) => {
+  recognition.onresult = (event) => {
     clearTimeout(autoAdvanceTimeout);
     let transcript = "";
     for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -522,22 +461,33 @@ if (SpeechRecognition) {
     }
     document.getElementById('answerInput').value = transcript;
 
-    if (event.results[event.results.length - 1].isFinal) {
-      document.getElementById('statusText').innerText = "✅ รับเสียงเรียบร้อย กำลังแปลเป็นไทยและเลื่อนข้อ...";
-      const thText = await translateMalayToThai(transcript);
-      document.getElementById('thaiTransInput').value = thText;
+    // แสดงคำแปลเบื้องต้นทันทีแบบไม่บล็อกไมโครโฟน
+    const quickTh = translateMalayToThaiSync(transcript);
+    if (quickTh) document.getElementById('thaiTransInput').value = quickTh;
 
+    if (event.results[event.results.length - 1].isFinal) {
+      document.getElementById('statusText').innerText = "✅ รับเสียงเรียบร้อย กำลังเลื่อนไปข้อถัดไป...";
+      // เรียกแปลออนไลน์แบบเบื้องหลัง (ไม่รอขวางจังหวะเลื่อนข้อ)
+      translateMalayToThaiAsync(transcript).then(res => {
+        document.getElementById('thaiTransInput').value = res;
+      });
       autoAdvanceTimeout = setTimeout(() => {
         confirmAndNext();
-      }, 2200);
+      }, 1800);
     }
   };
 
-  recognition.onerror = () => {
+  recognition.onerror = (event) => {
     isListening = false;
     document.getElementById('statusBox').classList.remove('listening');
     document.getElementById('micBtn').innerText = "🎙️ พูดตอบ";
-    document.getElementById('statusText').innerText = "⚠️ ไม่ได้ยินเสียงพูด กด 'พูดตอบ' หรือเลือกคำตอบด่วนด้านล่าง";
+    if (event.error === 'not-allowed') {
+      document.getElementById('statusText').innerText = "❌ กรุณากดอนุญาต (Allow) การใช้ไมโครโฟนบนเบราว์เซอร์";
+    } else if (event.error === 'no-speech') {
+      document.getElementById('statusText').innerText = "⚠️ ไม่ได้ยินเสียงพูด กดปุ่ม '🎙️ พูดตอบ' เพื่อพูดอีกครั้ง";
+    } else {
+      document.getElementById('statusText').innerText = `⚠️ ระบบไมค์หยุดชั่วคราว (${event.error}) กด '🎙️ พูดตอบ' อีกครั้ง`;
+    }
   };
 
   recognition.onend = () => {
@@ -564,7 +514,10 @@ function updateTimer() {
 
 function loadQuestion(idx) {
   clearTimeout(autoAdvanceTimeout);
-  if (recognition && isListening) recognition.stop();
+  clearTimeout(micStartTimeout);
+  if (recognition && isListening) {
+    try { recognition.abort(); } catch (e) {}
+  }
 
   currentIdx = idx;
   const q = triageQuestions[idx];
@@ -588,6 +541,13 @@ function speakAndListen(text) {
   utter.rate = 0.9;
 
   utter.onend = () => {
+    // หน่วง 0.4 วินาทีให้เสียงลำโพงเงียบสนิทก่อนเปิดไมโครโฟน
+    micStartTimeout = setTimeout(() => {
+      startListening();
+    }, 400);
+  };
+
+  utter.onerror = () => {
     startListening();
   };
 
@@ -599,42 +559,61 @@ function startListening() {
     document.getElementById('statusText').innerText = "เบราว์เซอร์นี้ไม่รองรับไมโครโฟน กรุณาพิมพ์หรือกดปุ่มด้านล่าง";
     return;
   }
+  if (isListening) return;
   try {
     recognition.lang = document.getElementById('speechLang').value;
     recognition.start();
-  } catch (e) {}
+  } catch (e) {
+    // กรณีไมค์กำลังรีเซ็ต ให้ลองเปิดซ้ำอีกครั้งใน 0.3 วินาที
+    setTimeout(() => {
+      try { recognition.start(); } catch (err) {}
+    }, 300);
+  }
 }
 
 function toggleMic() {
   if (!recognition) return;
-  if (isListening) recognition.stop();
-  else startListening();
+  clearTimeout(autoAdvanceTimeout);
+  if (isListening) {
+    try { recognition.stop(); } catch (e) {}
+  } else {
+    startListening();
+  }
 }
 
 function replayQuestion() {
   clearTimeout(autoAdvanceTimeout);
-  if (recognition && isListening) recognition.stop();
+  clearTimeout(micStartTimeout);
+  if (recognition && isListening) {
+    try { recognition.abort(); } catch (e) {}
+  }
   speakAndListen(triageQuestions[currentIdx].bm);
 }
 
 function quickAnswer(bmVal, thVal) {
   clearTimeout(autoAdvanceTimeout);
-  if (recognition && isListening) recognition.stop();
+  clearTimeout(micStartTimeout);
+  if (recognition && isListening) {
+    try { recognition.abort(); } catch (e) {}
+  }
   document.getElementById('answerInput').value = bmVal;
   document.getElementById('thaiTransInput').value = thVal;
-  setTimeout(() => confirmAndNext(), 450);
+  setTimeout(() => confirmAndNext(), 400);
 }
 
 async function confirmAndNext() {
   clearTimeout(autoAdvanceTimeout);
-  if (recognition && isListening) recognition.stop();
+  clearTimeout(micStartTimeout);
+  if (recognition && isListening) {
+    try { recognition.abort(); } catch (e) {}
+  }
   window.speechSynthesis.cancel();
 
   const bmVal = document.getElementById('answerInput').value.trim();
   let thVal = document.getElementById('thaiTransInput').value.trim();
 
   if (bmVal && !thVal) {
-    thVal = await translateMalayToThai(bmVal);
+    thVal = await translateMalayToThaiAsync(bmVal);
   }
 
   answersBM[currentIdx] = bmVal || "(ไม่ได้ระบุคำตอบ)";
@@ -686,7 +665,7 @@ function renderSummaryTable() {
 async function translateAllSummary() {
   for (let i = 0; i < triageQuestions.length; i++) {
     if (answersBM[i] && answersBM[i] !== "(ไม่ได้ระบุคำตอบ)") {
-      answersTH[i] = await translateMalayToThai(answersBM[i]);
+      answersTH[i] = await translateMalayToThaiAsync(answersBM[i]);
     }
   }
   renderSummaryTable();
